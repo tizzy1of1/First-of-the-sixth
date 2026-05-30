@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>First Of The Sixth</title>
+
+<!-- FONTS -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Anton&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+
+  --paper:#e4d7c5;
+  --line:#bcae99;
+
+  --red:#6f1010;
+
+  --black:#050505;
+
+}
+
+body{
+
+  background:black;
+  overflow-x:hidden;
+
+  font-family:'Cormorant Garamond',serif;
+
+}
+
+/* GLOBAL */
+
+img{
+  width:100%;
+  display:block;
+}
+
+section{
+  width:100%;
+}
+
+/* HERO */
+.hero-bottom{
+
+    display:block;
+
+    grid-template-columns:1fr 380px;
+
+    gap:20px;
+
+    align-items:stretch;
+
+}
+
+.newspaper-story p{
+
+    font-size:1rem;
+
+    line-height:1.6;
+
+    margin-bottom:20px;
+
+}
+
+.feature-photo{
+
+    width:100%;
+
+    height:320px;
+
+    overflow:hidden;
+
+    border:1px solid rgba(0,0,0,.15);
+
+}
+
+.feature-photo img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+}
+
+.meme-column{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    align-items:flex-end;
+
+}
+
+   
+.gallery-card img{
+
+    width:100%;
+    height:120px;
+
+    object-fit:cover;
+
+}
+
+.gallery-label{
+
+    text-align:center;
+
+    margin-top:8px;
+
+    font-size:.7rem;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+
+}
+
+.hero{
+
+  width:100%;
+  min-height:650px;
+
+  display:grid;
+  grid-template-columns:52% 48%;
+
+  border-bottom:1px solid #181818;
+
+}
+
+/* IMAGE SIDE */
+
+.hero-image{
+
+  position:relative;
+  overflow:hidden;
+
+  background:black;
+
+}
+
+.hero-image img{
+
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+  object-position:center;
+
+  filter:
+  brightness(0.78)
+  contrast(1.06)
+  saturate(0.84);
+
+}
+
+.hero-image::after{
+
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  background:
+  linear-gradient(
+    to top,
+    rgba(0,0,0,0.45),
+    rgba(0,0,0,0.05)
+  );
+
+}
+
+/* TOP BAR */
+
+.top-meta{
+
+  position:absolute;
+
+  top:18px;
+  left:20px;
+  right:20px;
+
+  display:flex;
+  justify-content:space-between;
+
+  color:#f3e7d4;
+
+  z-index:5;
+
+  font-size:0.65rem;
+
+  text-transform:uppercase;
+
+  letter-spacing:3px;
+
+}
+
+/* PAPER SIDE */
+
+.paper-access{
+
+  background:#0a0a0a;
+  border:1px solid #111;
+
+    margin-top:0px;
+
+    width:100%;
+
+    min-height:420px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+}
+
+.event-heading{
+
+    font-family:'Cinzel',serif;
+
+    font-size:1.4rem;
+
+    color:var(--red);
+
+    margin-bottom:16px;
+
+}
+
+.paper{
+
+  background:var(--paper);
+
+  position:relative;
+
+  overflow:hidden;
+
+  padding:24px 28px 18px 28px;
+
+}
+
+/* PAPER TEXTURE */
+
+.paper::before{
+
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  opacity:0.07;
+
+  background-image:
+  url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+
+  pointer-events:none;
+
+}
+
+.paper::after{
+
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  background:
+  radial-gradient(
+    circle at right,
+    rgba(0,0,0,0.08),
+    transparent 50%
+  );
+
+  pointer-events:none;
+
+}
+
+/* HEADER */
+
+.paper-header{
+
+  text-align:center;
+
+  font-family:'Cinzel',serif;
+
+  font-size:3.7rem;
+
+  margin-top:6px;
+
+}
+
+.paper-line{
+
+  width:100%;
+  height:2px;
+
+  background:#141414;
+
+  margin:12px 0;
+
+}
+
+/* MAIN TITLE */
+
+.main-title{
+
+  font-family:'Anton',sans-serif;
+
+  font-size:5.8rem;
+
+  line-height:0.92;
+
+  transform:scaleX(1.15);
+
+  transform-origin:left center;
+
+  letter-spacing:-2px;
+
+}
+
+/* DATE */
+
+.date{
+
+  text-align:center;
+
+  font-size:1.2rem;
+
+  letter-spacing:6px;
+
+  color:var(--red);
+
+  margin-bottom:20px;
+
+}
+
+/* COUNTDOWN */
+
+.countdown{
+
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+
+  margin-bottom:18px;
+
+}
+
+.time-box{
+
+  padding:16px 8px;
+
+  text-align:center;
+
+  border-right:1px solid var(--line);
+
+}
+
+.time-box:last-child{
+  border-right:none;
+}
+
+.time-box h2{
+
+  color:var(--red);
+
+  font-size:3.2rem;
+
+  margin-bottom:4px;
+
+  font-weight:700;
+
+}
+
+.time-box p{
+
+  font-size:0.65rem;
+
+  letter-spacing:3px;
+
+  text-transform:uppercase;
+
+}
+
+/* LOWER TEXT */
+
+
+
+.hero-bottom p{
+
+  line-height:1.5;
+
+  font-size:1rem;
+
+  color:#2d2822;
+
+}
+
+.invite-side{
+
+  text-align:center;
+
+  margin-top:6px;
+
+}
+
+.invite-side h3{
+
+  font-size:1.1rem;
+
+  color:var(--red);
+
+  margin-bottom:8px;
+
+}
+
+.invite-side span{
+
+  display:block;
+
+  text-transform:uppercase;
+
+  letter-spacing:2px;
+
+  font-size:0.72rem;
+
+  line-height:1.7;
+
+}
+
+/* ACCESS STRIP */
+
+.access{
+
+  background:#070707;
+
+  padding:24px;
+
+  border-top:1px solid #181818;
+  border-bottom:1px solid #181818;
+
+  position:relative;
+
+}
+
+
+
+.access::before{
+
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  background-image:
+  url("https://www.transparenttextures.com/patterns/asfalt-dark.png");
+
+  opacity:0.28;
+
+}
+
+/* ACCESS PANEL */
+
+.access-panel{
+
+  position:relative;
+
+ width: 100%;
+ max-width: none;
+
+  margin:auto;
+
+  border:1px solid #2b2b2b;
+
+  padding: 28px;;
+
+  text-align:center;
+
+}
+
+.access-panel::before{
+
+  content:"";
+
+  position:absolute;
+
+  top:-16px;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  width:34px;
+  height:34px;
+
+  border-radius:50%;
+
+  background:#0b0b0b;
+
+  border:1px solid #3b3b3b;
+
+}
+
+.left-tag{
+
+  position:absolute;
+
+  left:24px;
+  top:50%;
+
+  transform:translateY(-50%);
+
+  color:var(--red);
+
+  text-transform:uppercase;
+
+  font-size:0.75rem;
+
+  letter-spacing:2px;
+
+  line-height:1.8;
+
+}
+
+.right-tag{
+
+  position:absolute;
+
+  right:24px;
+  top:50%;
+
+  transform:translateY(-50%);
+
+  color:var(--red);
+
+  text-transform:uppercase;
+
+  font-size:0.75rem;
+
+  letter-spacing:2px;
+
+  line-height:1.8;
+
+  text-align:right;
+
+}
+
+/* ACCESS CONTENT */
+
+.access-title{
+
+  font-family:'Cinzel',serif;
+
+  color:white;
+
+  font-size:2.8rem;
+
+  margin-bottom:10px;
+
+}
+
+.access-text{
+
+  color:#8b8b8b;
+
+  margin-bottom:25px;
+
+  font-size:0.95rem;
+
+}
+
+/* ACCESS FORM */
+
+.access-form{
+
+  max-width:600px;
+  margin:auto;
+
+}
+
+.access-form input{
+
+  width:100%;
+
+  padding:20px;
+
+  background:#0e0e0e;
+
+  border:1px solid #2b2b2b;
+
+  color:white;
+
+  outline:none;
+
+  margin-bottom:14px;
+
+  font-size:1rem;
+
+}
+
+.access-form button{
+
+  width:100%;
+
+  padding:20px;
+
+  border:none;
+
+  background:var(--paper);
+
+  color:black;
+
+  font-weight:700;
+
+  letter-spacing:4px;
+
+  text-transform:uppercase;
+
+  cursor:pointer;
+
+}
+
+/* ACCESS MESSAGE */
+
+.access-message{
+
+  margin-top:20px;
+  text-align:center;
+  color:#f4e7d5;
+  font-family:'Cinzel',serif;
+  line-height:1.8;
+
+  letter-spacing:2px;
+
+  text-transform:uppercase;
+
+  display:none;
+
+}
+
+.access-message.success{
+  display:block;
+  color:#dbcab2;
+}
+
+.access-message.error{
+  display:block;
+  color:#b04141;
+}
+
+
+
+/* PANELS */
+
+
+
+/* FORM */
+
+.form-grid{
+
+  display:grid;
+  grid-template-columns:1fr 1fr;
+
+  gap:18px;
+
+}
+
+.field{
+
+  display:flex;
+  flex-direction:column;
+
+  gap:8px;
+
+}
+
+.field label{
+
+  font-size:0.72rem;
+
+  letter-spacing:2px;
+
+  text-transform:uppercase;
+
+  font-weight:700;
+
+}
+
+.field input,
+.field select{
+
+  padding:16px;
+
+  border:1px solid rgba(0,0,0,0.12);
+
+  background:rgba(255,255,255,0.15);
+
+  outline:none;
+
+  font-family:inherit;
+
+  font-size:1rem;
+
+}
+
+.full{
+  grid-column:span 2;
+}
+
+/* BUTTON */
+
+.submit-btn{
+
+  width:100%;
+
+  margin-top:24px;
+
+  padding:18px;
+
+  border:none;
+
+  background:var(--red);
+
+  color:white;
+
+  font-weight:700;
+
+  letter-spacing:4px;
+
+  text-transform:uppercase;
+
+  cursor:pointer;
+
+}
+
+/* NOTES */
+
+.notes-title{
+
+  font-family:'Cinzel',serif;
+
+  font-size:1.8rem;
+
+  margin-bottom:18px;
+
+}
+
+.note-image{
+
+  height:170px;
+
+  overflow:hidden;
+
+  margin-bottom:18px;
+
+}
+
+.note-image img{
+
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+
+}
+
+.note-text{
+
+  line-height:1.7;
+
+  font-size:1rem;
+
+}
+.gallery-card{
+
+    border:none;
+    padding:0;
+    background:none;
+
+}
+
+
+
+
+.gallery-card img{
+
+    width:100%;
+
+    height:120px;
+
+    object-fit:cover;
+
+    display:block;
+
+}
+
+.gallery-label{
+
+    text-align:center;
+
+    padding-top:6px;
+
+    font-size:.65rem;
+
+    text-transform:uppercase;
+
+    letter-spacing:2px;
+
+    font-weight:700;
+
+}
+.guest-portal{
+
+    display:grid;
+
+    grid-template-columns:58% 42%;
+
+    gap:30px;
+
+    margin-top:25px;
+
+    align-items:stretch;
+
+}
+.info-sidebar{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+    padding-left:24px;
+
+}
+
+.sidebar-title{
+
+    font-family:'Cinzel',serif;
+
+    font-size:2.4rem;
+    font-weight:700;
+
+    color:var(--red);
+
+    letter-spacing:2px;
+
+    border-bottom:1px solid rgba(0,0,0,.15);
+
+    padding-bottom:10px;
+
+}
+
+.sidebar-text{
+
+    font-size:.95rem;
+
+    line-height:1.8;
+
+    color:#222;
+
+}
+
+.notice-box{
+
+    border:1px solid rgba(0,0,0,.18);
+
+    padding:16px;
+
+    text-align:center;
+
+    background:rgba(255,255,255,.25);
+
+}
+
+.notice-box span{
+
+    display:block;
+
+    font-size:.75rem;
+
+    letter-spacing:3px;
+
+    color:var(--red);
+
+    margin-bottom:8px;
+
+}
+
+.notice-box strong{
+
+    font-family:'Cinzel',serif;
+
+    font-size:1.2rem;
+
+    line-height:1.4;
+
+}
+
+.sidebar-signoff{
+
+    margin-top:auto;
+
+    font-family:'Cinzel',serif;
+
+    font-size:1rem;
+
+    letter-spacing:3px;
+
+    color:var(--red);
+
+}
+.drink-list{
+
+    margin-top:12px;
+
+    font-size:.85rem;
+
+    line-height:1.8;
+
+    color:#444;
+
+}
+
+/* MOBILE */
+
+@media(max-width:1100px){
+
+  .hero{
+    grid-template-columns:1fr;
+  }
+
+  .hero-image{
+    height:650px;
+  }
+
+  .main-title{
+    font-size:5rem;
+  }
+
+
+}
+
+@media(max-width:700px){
+
+  .paper{
+    padding:22px;
+  }
+
+  .paper-header{
+    font-size:2.6rem;
+  }
+
+  .main-title{
+    font-size:3.8rem;
+    line-height:0.92;
+  }
+
+  .countdown{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .hero-bottom{
+    grid-template-columns:1fr;
+  }
+
+  .left-tag,
+  .right-tag{
+    display:none;
+  }
+
+  .access-title{
+    font-size:2rem;
+  }
+
+  .form-grid{
+    grid-template-columns:1fr;
+  }
+
+  .full{
+    grid-column:span 1;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <!-- IMAGE -->
+
+  <div class="hero-image">
+
+    <img src="images/Pelompe.jpg" alt="">
+
+    <div class="top-meta">
+
+      <span>Special Edition</span>
+
+      <span>New York</span>
+
+    </div>
+
+  </div>
+
+  <!-- PAPER -->
+
+  <div class="paper">
+
+    <div class="paper-header">
+      Birthday Post
+    </div>
+
+    <div class="paper-line"></div>
+
+    <h1 class="main-title">
+
+      FIRST OF<br>
+      THE SIXTH
+
+    </h1>
+
+    <div class="date">
+      06 • 06 • 26
+    </div>
+
+    <!-- COUNTDOWN -->
+
+    <div class="countdown">
+
+      <div class="time-box">
+
+        <h2 id="days">00</h2>
+
+        <p>Days</p>
+
+      </div>
+
+      <div class="time-box">
+
+        <h2 id="hours">00</h2>
+
+        <p>Hours</p>
+
+      </div>
+
+      <div class="time-box">
+
+        <h2 id="minutes">00</h2>
+
+        <p>Minutes</p>
+
+      </div>
+
+      <div class="time-box">
+
+        <h2 id="seconds">00</h2>
+
+        <p>Seconds</p>
+
+      </div>
+
+    </div>
+
+    <!-- LOWER -->
+<div class="hero-bottom">
+
+    <div class="newspaper-story">
+
+        <h3 class="event-heading">
+            The 6ix
+        </h3>
+
+        <p>
+            Saturday • June 6th 2026
+        </p>
+
+        <p>
+            Doors Open • 18:00
+            Doors Close • 23:59
+        </p>
+
+         <p>
+            Dress Code: Come Correct.
+        </p>
+        <p>
+          SOME exceptions may be made regarding paying for entrance fees at 40 for 2, but please do not count on it.
+        </p>
+
+    <div class="guest-portal">
+
+    <!-- LEFT -->
+
+    <div class="access-panel paper-access">
+
+        <h2 class="access-title">
+            Entry Pass
+        </h2>
+
+        <p class="access-text">
+            Invitation and referral only as this is a private event.
+        </p>
+
+        <div class="access-form">
+
+            <input
+                type="text"
+                id="accessCode"
+                placeholder="Enter Access Code"
+            >
+
+            <button onclick="verifyCode()">
+                Verify Access
+            </button>
+
+            <div id="accessMessage"
+                 class="access-message">
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="info-sidebar">
+
+        <h3 class="sidebar-title">
+            Tizzy's NOTE
+        </h3>
+
+        <p class="sidebar-text">
+            We'd genuinely love to celebrate with everyone,
+            but attendance has been limited due to venue
+            capacity and crowd management.
+        </p>
+
+        <div class="notice-box">
+
+            <span>LOCATION</span>
+
+            <strong>
+                RELEASED<br>
+                ON EVENT DAY
+            </strong>
+
+        </div>
+
+        <div class="notice-box">
+
+            <span>HARD DRINKS</span>
+
+            <strong>
+                AVAILABLE<br>
+                FOR PURCHASE
+            </strong>
+
+            <p class="drink-list">
+
+                Savanna • Belgravia<br>
+                Khwete • Chateau <br>
+                 • Corona
+
+            </p>
+
+        </div>
+
+        <p class="sidebar-text">
+
+            If you weren't invited this time around,
+            please don't take it personally.
+
+        </p>
+
+        <div class="sidebar-signoff">
+            FIRST OF THE SIXTH
+        </div>
+
+    </div>
+
+</div>
+ 
+
+
+    
+
+
+</section>
+
+
+  
+
+</section>
+
+<script>
+
+const targetDate =
+new Date("June 6, 2026 18:00:00").getTime();
+
+setInterval(() => {
+
+  const now = new Date().getTime();
+
+  const distance = targetDate - now;
+
+  const days =
+  Math.floor(distance / (1000 * 60 * 60 * 24));
+
+  const hours =
+  Math.floor(
+  (distance % (1000 * 60 * 60 * 24))
+  / (1000 * 60 * 60));
+
+  const minutes =
+  Math.floor(
+  (distance % (1000 * 60 * 60))
+  / (1000 * 60));
+
+  const seconds =
+  Math.floor(
+  (distance % (1000 * 60))
+  / 1000);
+
+  document.getElementById("days").innerHTML = days;
+  document.getElementById("hours").innerHTML = hours;
+  document.getElementById("minutes").innerHTML = minutes;
+  document.getElementById("seconds").innerHTML = seconds;
+
+},1000);
+
+/* ACCESS CODES */
+
+const SHEET_URL =
+"https://script.google.com/macros/s/AKfycbx3sjg7ETt-xQe9O0tXfHXJftdE2K-BrX8dsv0eNOg54PNIRK0PSobKB7xcrYJGiM0A/exec";
+
+function verifyCode(){
+
+    const code =
+    document
+    .getElementById("accessCode")
+    .value
+    .trim()
+    .toUpperCase();
+
+    const result =
+    document
+    .getElementById("accessMessage");
+
+    result.className =
+    "access-message";
+
+    result.innerHTML =
+    "VERIFYING...";
+
+    fetch(`${SHEET_URL}?code=${code}`)
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        if(!data.found){
+
+            result.className =
+            "access-message error";
+
+            result.innerHTML =
+            "ACCESS DENIED";
+
+            return;
+        }
+
+        localStorage.setItem(
+            "guestCode",
+            code
+        );
+
+        result.className =
+        "access-message success";
+
+        result.innerHTML = `
+
+        ACCESS GRANTED<br>
+
+        WELCOME ${data.name.toUpperCase()}<br>
+
+        PLUS ${data.plus} APPROVED<br>
+
+        PLEASE RETAIN THIS PASS
+
+        `;
+
+    })
+
+    .catch(error => {
+
+        result.className =
+        "access-message error";
+
+        result.innerHTML =
+        "CONNECTION ERROR";
+
+        console.error(error);
+
+    });
+
+}
+
+window.onload = () => {
+
+    const savedCode =
+    localStorage.getItem(
+        "guestCode"
+    );
+
+    if(savedCode){
+
+        document
+        .getElementById("accessCode")
+        .value =
+        savedCode;
+
+        verifyCode();
+    }
+
+};
+
+</script>
+
+</body>
+</html>
